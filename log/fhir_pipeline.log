@@ -1,0 +1,116 @@
+2026-02-26 13:58:44,444 | INFO | Starting pipeline 7f60d284-08cf-477f-8e4d-ddf59dd28975 for date 2026-02-26
+2026-02-26 14:01:20,801 | INFO | Starting pipeline 4a7a3967-f4a6-4dd0-a815-e1fd712dc5ca for date 2026-02-26
+2026-02-26 14:14:26,402 | INFO | Starting pipeline f26b277d-c44f-4e37-a633-361853270eb0 for date 2026-02-26
+2026-02-26 14:14:28,661 | ERROR | Pipeline failed: 'pipeline'
+2026-02-26 14:17:06,168 | INFO | Starting pipeline 4ea0bfc9-7946-4982-ad28-559d38ed8247 for date 2026-02-26
+2026-02-26 14:17:09,820 | INFO | Processing bundle_entries
+2026-02-26 14:17:11,254 | INFO | bundle_entries row count: 0
+2026-02-26 14:17:11,254 | ERROR | Pipeline failed: Validation failed: bundle_entries has 0 rows
+2026-02-26 14:26:54,929 | INFO | Starting pipeline 5d2d3117-d595-4661-992a-9553fa7697bc for date 2026-02-25
+2026-02-26 14:26:58,217 | INFO | Processing bundle_entries
+2026-02-26 14:27:03,959 | INFO | bundle_entries row count: 527113
+2026-02-26 14:27:03,959 | INFO | Processing stg_patient
+2026-02-26 14:27:04,146 | ERROR | Pipeline failed: 002020 (21S01): SQL compilation error:
+Insert value list does not match column list expecting 8 but got 7
+2026-02-26 14:30:19,327 | INFO | Starting pipeline a5a5fe1c-a513-4e8e-b8cb-b66b009b066b for date 2026-02-25
+2026-02-26 14:30:22,848 | INFO | Processing bundle_entries
+2026-02-26 14:30:24,678 | INFO | bundle_entries row count: 527113
+2026-02-26 14:30:24,678 | INFO | Processing stg_patient
+2026-02-26 14:30:26,477 | INFO | stg_patient row count: 1180
+2026-02-26 14:30:26,477 | INFO | Processing stg_observation
+2026-02-26 14:30:26,762 | ERROR | Pipeline failed: 002020 (21S01): SQL compilation error:
+Insert value list does not match column list expecting 17 but got 5
+2026-02-26 14:34:23,854 | INFO | Starting pipeline a3a54fd5-ad89-4b95-8f2f-4ab6277cad27 for date 2026-02-25
+2026-02-26 14:34:27,971 | INFO | Processing bundle_entries
+2026-02-26 14:34:29,362 | INFO | bundle_entries row count: 527113
+2026-02-26 14:34:29,362 | INFO | Processing stg_patient
+2026-02-26 14:34:30,377 | INFO | stg_patient row count: 1180
+2026-02-26 14:34:30,377 | INFO | Processing stg_observation
+2026-02-26 14:34:34,988 | INFO | stg_observation row count: 259929
+2026-02-26 14:34:34,988 | INFO | Processing dim_patient_scd2
+2026-02-26 14:34:36,409 | INFO | Processing fact_observation
+2026-02-26 14:34:36,409 | INFO | A/B testing enabled for this table
+2026-02-26 14:34:36,409 | INFO | Running BASE version
+2026-02-26 14:34:38,023 | ERROR | Pipeline failed: 002003 (42S02): SQL compilation error:
+Object 'HL7_DB.DWH.FACT_OBSERVATION_A' does not exist or not authorized.
+2026-02-26 14:36:20,057 | INFO | Starting pipeline 700c501b-8bfc-4a77-b589-bed60626f825 for date 2026-02-25
+2026-02-26 14:36:22,257 | INFO | Processing bundle_entries
+2026-02-26 14:36:23,785 | INFO | bundle_entries row count: 527113
+2026-02-26 14:36:23,785 | INFO | Processing stg_patient
+2026-02-26 14:36:24,707 | INFO | stg_patient row count: 1180
+2026-02-26 14:36:24,707 | INFO | Processing stg_observation
+2026-02-26 14:36:30,555 | INFO | stg_observation row count: 259929
+2026-02-26 14:36:30,555 | INFO | Processing dim_patient_scd2
+2026-02-26 14:36:31,303 | INFO | Processing fact_observation
+2026-02-26 14:36:31,303 | INFO | A/B testing enabled for this table
+2026-02-26 14:36:31,303 | INFO | Running BASE version
+2026-02-26 14:36:32,438 | INFO | Running CANDIDATE version
+2026-02-26 14:36:32,438 | ERROR | Pipeline failed: [Errno 2] No such file or directory: 'sql/merge_fact_observation_v2.sql'
+2026-02-26 14:40:54,927 | INFO | Starting pipeline 02a26eca-0157-4b64-b2d6-57e47cb05092 for date 2026-02-25
+2026-02-26 14:41:03,999 | INFO | Processing bundle_entries
+2026-02-26 14:41:06,938 | INFO | bundle_entries row count: 527113
+2026-02-26 14:41:06,938 | INFO | Processing stg_patient
+2026-02-26 14:41:08,667 | INFO | stg_patient row count: 1180
+2026-02-26 14:41:08,667 | INFO | Processing stg_observation
+2026-02-26 14:41:13,933 | INFO | stg_observation row count: 259929
+2026-02-26 14:41:13,933 | INFO | Processing dim_patient_scd2
+2026-02-26 14:41:14,660 | INFO | Processing fact_observation
+2026-02-26 14:41:16,400 | INFO | fact_observation row count: 272771
+2026-02-26 14:41:16,951 | INFO | Pipeline completed successfully
+2026-02-26 14:51:36,309 | INFO | Starting pipeline 3023bb2e-fa76-4f21-a0c8-25dca526bfcd for date 2026-02-25
+2026-02-26 14:51:38,893 | INFO | Processing bundle_entries
+2026-02-26 14:51:40,241 | INFO | bundle_entries row count: 527113
+2026-02-26 14:51:40,241 | INFO | Processing stg_patient
+2026-02-26 14:51:41,343 | INFO | stg_patient row count: 1180
+2026-02-26 14:51:41,353 | INFO | Processing stg_observation
+2026-02-26 14:51:46,288 | INFO | stg_observation row count: 259929
+2026-02-26 14:51:46,288 | INFO | Processing dim_patient_scd2
+2026-02-26 14:51:46,845 | INFO | Processing fact_observation
+2026-02-26 14:51:48,100 | INFO | fact_observation row count: 272771
+2026-02-26 14:51:48,556 | INFO | Pipeline completed successfully
+2026-02-26 15:16:01,337 | INFO | Starting pipeline f11761f8-adbe-4db7-ada5-5cb1fa002e5c for date 2026-02-25
+2026-02-26 15:16:04,733 | INFO | Processing bundle_entries
+2026-02-26 15:16:06,286 | INFO | bundle_entries row count: 527113
+2026-02-26 15:16:06,286 | INFO | Processing stg_patient
+2026-02-26 15:16:07,486 | INFO | stg_patient row count: 1180
+2026-02-26 15:16:07,486 | INFO | Processing stg_observation
+2026-02-26 15:16:10,095 | INFO | stg_observation row count: 259929
+2026-02-26 15:16:10,095 | INFO | Processing dim_patient_scd2
+2026-02-26 15:16:10,779 | INFO | Processing fact_observation
+2026-02-26 15:16:12,394 | INFO | fact_observation row count: 259929
+2026-02-26 15:16:12,981 | INFO | Pipeline completed successfully
+2026-02-26 15:18:56,206 | INFO | Starting pipeline 123f04c0-04fa-4660-8bb7-b6e1e294a503 for date 2026-02-25
+2026-02-26 15:19:00,080 | INFO | Processing bundle_entries
+2026-02-26 15:19:01,928 | INFO | bundle_entries row count: 527113
+2026-02-26 15:19:01,928 | INFO | Processing stg_patient
+2026-02-26 15:19:03,040 | INFO | stg_patient row count: 1180
+2026-02-26 15:19:03,040 | INFO | Processing stg_observation
+2026-02-26 15:19:07,312 | INFO | stg_observation row count: 259929
+2026-02-26 15:19:07,312 | INFO | Processing dim_patient_scd2
+2026-02-26 15:19:07,962 | INFO | Processing fact_observation
+2026-02-26 15:19:09,146 | INFO | fact_observation row count: 259929
+2026-02-26 15:19:09,707 | INFO | Pipeline completed successfully
+2026-02-26 15:23:09,463 | INFO | Starting pipeline bea2de70-de05-4353-9605-ca86211ac909 for date 2026-02-25
+2026-02-26 15:23:12,606 | INFO | Processing bundle_entries
+2026-02-26 15:23:14,017 | INFO | bundle_entries row count: 527113
+2026-02-26 15:23:14,033 | INFO | Processing stg_patient
+2026-02-26 15:23:14,969 | INFO | stg_patient row count: 1180
+2026-02-26 15:23:14,969 | INFO | Processing stg_observation
+2026-02-26 15:23:19,025 | INFO | stg_observation row count: 259929
+2026-02-26 15:23:19,025 | INFO | Processing dim_patient_scd2
+2026-02-26 15:23:19,708 | INFO | Processing fact_observation
+2026-02-26 15:23:20,662 | INFO | fact_observation row count: 259929
+2026-02-26 15:23:21,115 | INFO | Pipeline completed successfully
+2026-02-26 15:33:24,979 | INFO | Starting pipeline db7d52f1-b494-45cc-97ad-151770eecfde for date 2026-02-25
+2026-02-26 15:33:27,826 | INFO | Processing bundle_entries
+2026-02-26 15:33:29,388 | INFO | bundle_entries row count: 527113
+2026-02-26 15:33:29,388 | INFO | Processing stg_patient
+2026-02-26 15:33:30,246 | INFO | stg_patient row count: 1180
+2026-02-26 15:33:30,246 | INFO | Processing stg_observation
+2026-02-26 15:33:34,704 | INFO | stg_observation row count: 259929
+2026-02-26 15:33:34,704 | INFO | Processing dim_patient_scd2
+2026-02-26 15:33:35,641 | INFO | Processing fact_observation
+2026-02-26 15:33:35,655 | INFO | A/B testing enabled for this table
+2026-02-26 15:33:35,655 | INFO | Running BASE version
+2026-02-26 15:33:36,491 | INFO | Running CANDIDATE version
+2026-02-26 15:33:37,982 | INFO | Pipeline completed successfully

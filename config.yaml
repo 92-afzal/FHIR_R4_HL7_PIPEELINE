@@ -1,0 +1,139 @@
+# --------------------------------------------------
+# Active Environment
+# --------------------------------------------------
+env: prod   # change to: dev | test | prod
+
+
+# --------------------------------------------------
+# Environment Configurations
+# --------------------------------------------------
+environments:
+
+  dev:
+    snowflake:
+      user: muhammad
+      password: *****
+      account: SGFQAIB-UE00408
+      warehouse: HL7_WH_DEV
+      database: HL7_DB_DEV
+      schema: RAW_FHIR
+      role: ACCOUNTADMIN
+    pipeline:
+      name: FHIR_PIPELINE_DEV
+
+  test:
+    snowflake:
+      user: muhammad
+      password: )*****
+      account: SGFQAIB-UE00408
+      warehouse: HL7_WH_TEST
+      database: HL7_DB_TEST
+      schema: RAW_FHIR
+      role: ACCOUNTADMIN
+    pipeline:
+      name: FHIR_PIPELINE_TEST
+
+  prod:
+    snowflake:
+      user: muhammad
+      password: *****
+      account: SGFQAIB-UE00408
+      warehouse: HL7_WH
+      database: HL7_DB
+      schema: RAW_FHIR
+      role: ACCOUNTADMIN
+    pipeline:
+      name: FHIR_PIPELINE_PROD
+
+
+# --------------------------------------------------
+# Pipeline Execution Settings
+# --------------------------------------------------
+pipeline_settings:
+  execution_mode: incremental      # incremental | full_refresh
+  execution_date_parameter: true   # enable {{ execution_date }}
+  auto_create_tables: true
+  enable_dq_checks: true
+
+
+# --------------------------------------------------
+# Retry Configuration
+# --------------------------------------------------
+retry:
+  enabled: true
+  max_attempts: 3
+  delay_seconds: 10
+
+
+# --------------------------------------------------
+# Table Execution Order (Top → Bottom)
+# --------------------------------------------------
+tables:
+
+  - name: bundle_entries
+    sql_file: merge_bundle_entries.sql
+    target_table: hl7_db.stg_fhir.bundle_entries
+    validate: true
+
+  - name: stg_patient
+    sql_file: refresh_stg_patient.sql
+    target_table: hl7_db.stg_fhir.patient
+    validate: true
+
+  - name: stg_observation
+    sql_file: refresh_stg_observation.sql
+    target_table: hl7_db.stg_fhir.observation
+    validate: true
+
+  - name: dim_patient_scd2
+    sql_file: merge_dim_patient_scd2.sql
+    target_table: hl7_db.dwh.dim_patient_scd2
+    validate: false
+
+  - name: fact_observation
+    sql_file: merge_fact_observation.sql
+    target_table: hl7_db.dwh.fact_observation
+    validate: true
+
+
+# --------------------------------------------------
+# Data Quality Checks
+# --------------------------------------------------
+dq_checks:
+
+  - name: orphan_patient_check
+    file: dq_no_orphan_patients.sql
+    threshold: 0
+
+  - name: null_measurement_check
+    file: dq_no_null_measurements.sql
+    threshold: 0
+
+
+# --------------------------------------------------
+# Logging Settings
+# --------------------------------------------------
+logging:
+  level: INFO
+  log_to_file: true
+  log_directory: logs
+
+
+# --------------------------------------------------
+# Warehouse Optimization
+# --------------------------------------------------
+performance:
+  auto_suspend_seconds: 60
+  auto_resume: true
+  clustering_enabled: true
+
+# --------------------------------------------------
+# A/B Testing
+# --------------------------------------------------
+ab_testing:
+  enabled: true
+  target_table: fact_observation
+  base_sql: merge_fact_observation.sql
+  candidate_sql: merge_fact_observation_v2.sql
+  output_table_a: fact_observation_a
+  output_table_b: fact_observation_b
