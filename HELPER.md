@@ -125,4 +125,3 @@ Re-ran pipeline for same date. Confirmed row counts did not increase.
 
 ------------------------------------------------------------------------
 
-Generated on 2026-02-26
